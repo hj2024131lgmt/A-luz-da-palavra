@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Conselhos Divinos - Assistente Bíblica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/fontawesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#0F48C0',
+                        accent: '#FFB74D',
+                        light: '#F8FAFC',
+                        dark: '#0F172A',
+                        biblia: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        script: ['Dancing Script', 'cursive']
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-out forwards;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .mensagem-assistente {
+                background: linear-gradient(135deg, #165DFF 0%, #0F48C0 100%);
+                border-radius: 20px 20px 20px 5px;
+                max-width: 85%;
+            }
+            .mensagem-usuario {
+                background: linear-gradient(135deg, #334155 0%, #1E293B 100%);
+                border-radius: 20px 20px 5px 20px;
+                max-width: 85%;
+                margin-left: auto;
+            }
+            .versiculo-box {
+                background: rgba(255, 183, 77, 0.15);
+                border-left: 4px solid #FFB74D;
+                border-radius: 8px;
+            }
+            body {
+                min-height: 100vh;
+                background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+                margin: 0;
+                padding: 0;
+            }
+            .scroll-chat::-webkit-scrollbar {
+                width: 4px;
+            }
+            .scroll-chat::-webkit-scrollbar-thumb {
+                background-color: rgba(255,255,255,0.2);
+                border-radius: 10px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+</head>
+<body class="text-white font-sans">
+
+    <!-- Cabeçalho -->
+    <header class="bg-gradient-to-r from-primary to-secondary py-6 px-4 text-center card-shadow">
+        <h1 class="text-[clamp(2rem,6vw,2.8rem)] font-script font-bold text-white mb-2">Conselhos Divinos</h1>
+        <p class="text-sm text-white/90">Sua assistente que acolhe e orienta com a Palavra de Deus</p>
+    </header>
+
+    <!-- Área Principal -->
+    <main class="max-w-2xl mx-auto p-4">
+        <!-- Área do Chat -->
+        <div class="bg-white/5 backdrop-blur-sm rounded-3xl p-5 card-shadow mb-6 min-h-[70vh] flex flex-col">
+            <!-- Histórico de Mensagens -->
+            <div id="chatHistorico" class="flex-1 overflow-y-auto scroll-chat space-y-5 p-2 mb-6">
+                <!-- Mensagem Inicial da Assistente -->
+                <div class="mensagem-assistente p-5 fade-in">
+                    <p class="text-white text-lg leading-relaxed">
+                        Olá! 🕊️ Eu estou aqui para ouvir você e compartilhar o amor e os conselhos que encontramos na Palavra de Deus. Seja o que for que esteja sentindo, enfrentando ou precisando entender — desabafe, conte-me o que está no seu coração. A Bíblia tem sempre uma palavra de conforto, esperança e sabedoria para você. ❤️
+                    </p>
+                </div>
+            </div>
+
+            <!-- Área de Entrada de Mensagem -->
+            <div class="flex gap-3 items-center">
+                <input 
+                    type="text" 
+                    id="entradaMensagem" 
+                    class="flex-1 bg-white/10 border border-white/20 rounded-2xl p-4 text-white text-lg placeholder:text-gray-300 focus:outline-none focus:border-accent" 
+                    placeholder="Desabafe ou conte o que está sentindo..."
+                >
+                <button 
+                    id="btnEnviar" 
+                    class="bg-accent hover:bg-accent/90 text-dark font-bold w-14 h-14 rounded-full flex items-center justify-center text-xl transition-all transform hover:scale-105 card-shadow"
+                >
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Informação Adicional -->
+        <div class="text-center text-sm text-gray-300 opacity-80">
+            <p>Todos os conselhos são baseados na Bíblia Sagrada 📖</p>
+        </div>
+    </main>
+
+    <!-- ====================================== SCRIPT COMPLETO ====================================== -->
+    <script>
+        // ---------------------- BANCO DE DADOS DE CONSELHOS BÍBLICOS ----------------------
+        const CONSELHOS_BIBLICOS = [
+            {
+                palavrasChave: ["triste", "tristeza", "dor", "sofrimento", "chorar", "desanimado", "abatido"],
+                mensagem: `Sinto muito que esteja passando por esse momento tão difícil. Saiba que Deus conhece a sua dor e está bem perto de você. Ele promete confortar todos os que têm o coração quebrantado. Não há tristeza que Ele não possa transformar em alegria.`,
+                versiculo: `"O Senhor está perto dos que têm o coração quebrantado e salva os que têm o espírito contrito." — Salmos 34:18`,
+                reflexao: `Deus não se afasta quando estamos tristes; ao contrário, Ele se aproxima ainda mais para nos sustentar. Deixe que Ele console o seu coração.`
+            },
+            {
+                palavrasChave: ["ansiedade", "preocupação", "medo", "inquietação", "insegurança", "dúvidas"],
+                mensagem: `É muito compreensível se você está se sentindo assim. Mas a Palavra de Deus nos ensina que não precisamos carregar esses pesos sozinhos. Deus quer que entreguemos a Ele todas as nossas preocupações, pois Ele cuida de cada detalhe da sua vida. Ele tem o controle e nunca abandonará você.`,
+                versiculo: `"Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplica, e com ação de graças, apresentem os seus pedidos a Deus. E a paz de Deus, que excede todo o entendimento, guardará o seu coração e a sua mente em Cristo Jesus." — Filipenses 4:6-7`,
+                reflexao: `A ansiedade vem quando tentamos controlar o que está além das nossas forças. Ao entregar a Deus, você encontra uma paz que não se explica, só se sente.`
+            },
+            {
+                palavrasChave: ["culpa", "erro", "pecado", "arrependimento", "falhei", "vergonha"],
+                mensagem: `Você não precisa carregar essa culpa nem se sentir afastado(a) de Deus. Ele conhece tudo sobre você, incluindo os seus erros, e mesmo assim continua amando você imensamente. O arrependimento abre as portas para o perdão completo e a restauração que só Ele pode oferecer.`,
+                versiculo: `"Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda a iniquidade." — 1 João 1:9`,
+                reflexao: `O perdão de Deus é maior do que qualquer erro que possamos ter cometido. Ele não condena, Ele restaura.`
+            },
+            {
+                palavrasChave: ["solidão", "sozinho", "ninguém", "abandonado", "isolado"],
+                mensagem: `Você nunca está verdadeiramente sozinho(a). Mesmo que pareça que ninguém está ao seu lado, Deus está sempre presente, segurando a sua mão. Ele prometeu que jamais o(a) deixará, nem o(a) abandonará. Você é muito precioso(a) para Ele.`,
+                versiculo: `"Eis que eu estou com vocês todos os dias, até o fim dos tempos." — Mateus 28:20`,
+                reflexao: `A presença de Deus enche qualquer vazio e transforma a solidão em comunhão com Ele.`
+            },
+            {
+                palavrasChave: ["dificuldade", "problema", "luta", "desafio", "tentação", "aperto"],
+                mensagem: `Essa luta que você está enfrentando não é para sempre, e Deus nunca permitirá que você seja provado(a) além da sua capacidade. Ele está ao seu lado, dando-lhe força para suportar e, no tempo certo, fará brilhar a vitória. Ele usa até as dificuldades para nos fazer crescer e amadurecer na fé.`,
+                versiculo: `"Mas graças a Deus, que nos dá a vitória por meio do nosso Senhor Jesus Cristo." — 1 Coríntios 15:57`,
+                reflexao: `Deus não elimina todas as dificuldades, mas Ele garante que, com Ele, você sempre sairá vitorioso(a).`
+            },
+            {
+                palavrasChave: ["fé", "duvido", "perdi", "esperança", "caminho", "não sei o que fazer"],
+                mensagem: `Quando não sabemos o que fazer ou sentimos que a nossa fé está fraca, Deus nos lembra que Ele sabe o caminho e que Ele nos guiará. Basta confiar, mesmo que seja pouco, pois Ele não despreza uma fé pequena. Ele iluminará o seu caminho.`,
+                versiculo: `"Confie no Senhor de todo o seu coração e não se apoie em sua própria inteligência. Reconheça-o em todos os seus caminhos, e ele endireitará as suas veredas." — Provérbios 3:5-6`,
+                reflexao: `Confiar não significa entender tudo, mas crer que quem guia é Deus, e Ele nunca erra.`
+            },
+            {
+                palavrasChave: ["raiva", "mágoa", "injustiça", "vingança", "ofendido"],
+                mensagem: `É natural sentir-se assim quando somos feridos ou vemos injustiças. Mas a Palavra de Deus nos ensina a entregar a Ele a causa, pois Ele é o Juiz justo. Perdoar não significa concordar com o que fizeram, mas libertar o seu coração para que Deus o encha de paz.`,
+                versiculo: `"Não se vinguem, amados, mas deixem com Deus a ira, pois está escrito: 'Minha é a vingança; eu retribuirei', diz o Senhor." — Romanos 12:19`,
+                reflexao: `Ao deixar a justiça nas mãos de Deus, você se livra do peso da raiva e encontra liberdade interior.`
+            },
+            {
+                palavrasChave: ["amor", "família", "amizade", "relacionamento", "conflito", "harmonia"],
+                mensagem: `O amor é o maior mandamento e o maior dom que Deus nos deu. Em meio aos conflitos ou dificuldades nos relacionamentos, a paciência, a bondade e o perdão são os caminhos que levam à harmonia. Deus nos ensina a amar como Ele nos amou — incondicionalmente.`,
+                versiculo: `"Acima de tudo, porém, revistam-se do amor, que é o elo perfeito." — Colossenses 3:14`,
+                reflexao: `O amor transforma relações difíceis e cura feridas que pareciam incuráveis.`
+            }
+        ];
+
+        // Resposta padrão quando não identifica o tema
+        const RESPOSTA_PADRAO = {
+            mensagem: `Obrigado(a) por compartilhar o que está no seu coração. Mesmo que não tenha detalhado exatamente o que sente, saiba que Deus conhece cada pensamento e cada sentimento seu. Ele quer estar ao seu lado, ouvir você e guiar os seus passos. Lembre-se: Ele tem planos maravilhosos para a sua vida.`,
+            versiculo: `"Porque eu bem sei os planos que tenho para vocês — diz o Senhor —, planos de paz, e não de mal, para lhes dar um futuro e uma esperança." — Jeremias 29:11`,
+            reflexao: `Não importa o que está acontecendo hoje; o futuro que Deus preparou para você é de esperança e bênçãos.`
+        };
+
+        // ---------------------- FUNÇÕES DO CHAT ----------------------
+        const chatHistorico = document.getElementById('chatHistorico');
+        const entradaMensagem = document.getElementById('entradaMensagem');
+        const btnEnviar = document.getElementById('btnEnviar');
+
+        // Enviar mensagem ao clicar no botão
+        btnEnviar.addEventListener('click', enviarMensagem);
+
+        // Enviar mensagem ao pressionar Enter
+        entradaMensagem.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') enviarMensagem();
+        });
+
+        function enviarMensagem() {
+            const textoUsuario = entradaMensagem.value.trim();
+            if (!textoUsuario) return;
+
+            // Adiciona mensagem do usuário
+            adicionarMensagemUsuario(textoUsuario);
+            entradaMensagem.value = '';
+
+            // Simula "pensando"
+            setTimeout(() => {
+                const resposta = obterRespostaBiblica(textoUsuario.toLowerCase());
+                adicionarMensagemAssistente(resposta);
+            }, 800);
+        }
+
+        function adicionarMensagemUsuario(texto) {
+            const div = document.createElement('div');
+            div.className = 'mensagem-usuario p-4 fade-in';
+            div.innerHTML = `<p class="text-white text-lg">${texto}</p>`;
+            chatHistorico.appendChild(div);
+            rolarParaFinal();
+        }
+
+        function adicionarMensagemAssistente(conteudo) {
+            const div = document.createElement('div');
+            div.className = 'mensagem-assistente p-5 fade-in';
+            div.innerHTML = `
+                <p class="text-white text-lg leading-relaxed mb-4">${conteudo.mensagem}</p>
+                <div class="versiculo-box p-4 mb-3">
+                    <p class="text-accent font-semibold text-lg italic">${conteudo.versiculo}</p>
+                </div>
+                <p class="text-white/90 text-base italic">💡 Reflexão: ${conteudo.reflexao}</p>
+            `;
+            chatHistorico.appendChild(div);
+            rolarParaFinal();
+        }
+
+        function obterRespostaBiblica(texto) {
+            for (const item of CONSELHOS_BIBLICOS) {
+                if (item.palavrasChave.some(palavra => texto.includes(palavra))) {
+                    return item;
+                }
+            }
+            return RESPOSTA_PADRAO;
+        }
+
+        function rolarParaFinal() {
+            setTimeout(() => {
+                chatHistorico.scrollTop = chatHistorico.scrollHeight;
+            }, 100);
+        }
+    </script>
+</body>
+</html>
